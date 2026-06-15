@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>HACKED BY RSD — CRUEL SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Metal+Mania&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background: #000;
+	overflow: hidden;
+	font-family: 'Courier New', monospace;
+	color: #0a0;
+	height: 100vh;
+}
+
+/* Canvas 3D background */
+#bg-canvas {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+}
+
+/* Matrix Rain canvas */
+#matrix-canvas {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 1;
+pointer-events: none;
+opacity: 0.4;
+}
+
+/* Overlay flicker */
+.flicker-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: black;
+	z-index: 15;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.03s ease;
+}
+
+.scanlines {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: repeating-linear-gradient(0deg, rgba(0,255,0,0.03) 0px, rgba(0,255,0,0.03) 2px, transparent 2px, transparent 4px);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.content {
+	position: relative;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	text-align: center;
+	padding: 2rem;
+	pointer-events: none;
+}
+
+/* ========== JUDUL UTAMA SERAM ========== */
+.glitch {
+	font-size: clamp(3rem, 10vw, 6.5rem);
+	font-weight: 900;
+	font-family: 'Creepster', 'Metal Mania', monospace;
+	position: relative;
+	text-transform: uppercase;
+	letter-spacing: 6px;
+	color: #8b0000;
+	text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 2px 2px 0 #000, 4px 4px 0 rgba(0,0,0,0.5);
+	animation: shake 0.2s infinite alternate, bloodDrip 2s infinite;
+	margin-bottom: 1rem;
+}
+
+@keyframes shake {
+	0% { transform: translate(1px, 1px) skew(0deg); }
+	20% { transform: translate(-1px, -2px) skew(1deg); }
+	40% { transform: translate(-3px, 0px) skew(-1deg); }
+	60% { transform: translate(3px, 2px) skew(0deg); }
+	80% { transform: translate(1px, -1px) skew(1deg); }
+	100% { transform: translate(0, 0) skew(0deg); }
+}
+
+@keyframes bloodDrip {
+	0% { text-shadow: 0 0 5px #f00, 0 0 10px #f00, 2px 2px 0 #000; }
+	50% { text-shadow: 0 0 20px #f00, 0 0 30px #f00, 3px 3px 0 #300, 6px 6px 0 #000; }
+	100% { text-shadow: 0 0 5px #f00, 0 0 10px #f00, 2px 2px 0 #000; }
+}
+
+.glitch::before,
+.glitch::after {
+	content: attr(data-text);
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: black;
+	font-family: inherit;
+}
+.glitch::before {
+	left: 3px;
+	text-shadow: -3px 0 #f00;
+	clip: rect(24px, 550px, 90px, 0);
+	animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+.glitch::after {
+	left: -3px;
+	text-shadow: -3px 0 #0f0;
+	clip: rect(85px, 550px, 140px, 0);
+	animation: glitch-anim2 1.8s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+	0% { clip: rect(42px, 9999px, 44px, 0); }
+	25% { clip: rect(85px, 9999px, 140px, 0); }
+	50% { clip: rect(20px, 9999px, 60px, 0); }
+	75% { clip: rect(120px, 9999px, 180px, 0); }
+	100% { clip: rect(15px, 9999px, 53px, 0); }
+}
+@keyframes glitch-anim2 {
+	0% { clip: rect(65px, 9999px, 100px, 0); }
+	50% { clip: rect(30px, 9999px, 80px, 0); }
+	100% { clip: rect(95px, 9999px, 130px, 0); }
+}
+
+/* ========== ELEMEN TEKS LAIN (SERAM & BERGERAK) ========== */
+.tagline, .message, .marquee span, .footer, .thanks {
+	font-family: 'Special Elite', 'Courier New', monospace;
+	animation: subtleShake 0.3s infinite alternate;
+	transition: all 0.1s ease;
+}
+
+/* Efek getar halus tapi konstan */
+@keyframes subtleShake {
+	0% { transform: translate(0.5px, 0.5px); text-shadow: 1px 1px 0 rgba(255,0,0,0.3); }
+	100% { transform: translate(-0.5px, -0.5px); text-shadow: -1px -1px 0 rgba(0,255,0,0.3); }
+}
+
+/* Tagline dengan efek glitch ringan */
+.tagline {
+	font-size: 1.2rem;
+	border-right: 2px solid #0f0;
+	white-space: nowrap;
+	overflow: hidden;
+	width: 0;
+	animation: typing 3s steps(40, end) forwards, blink 0.75s step-end infinite, subtleShake 0.2s infinite alternate;
+	margin-bottom: 2rem;
+	background: rgba(0,0,0,0.6);
+	padding: 0.5rem 1rem;
+	border-left: 3px solid #0f0;
+	border-radius: 0 8px 8px 0;
+	color: #bf0;
+	text-shadow: 0 0 3px #0f0;
+}
+
+@keyframes typing {
+	from { width: 0; }
+	to { width: 100%; }
+}
+@keyframes blink {
+	from, to { border-color: transparent; }
+	50% { border-color: #0f0; }
+}
+
+/* Pesan-pesan dengan efek darah dan goyang */
+.message {
+	font-size: 1.1rem;
+	margin: 0.8rem 0;
+	background: rgba(0,0,0,0.7);
+	backdrop-filter: blur(4px);
+	padding: 10px 25px;
+	border-radius: 4px;
+	border-left: 3px solid #f00;
+	letter-spacing: 1px;
+	font-weight: bold;
+	animation: subtleShake 0.25s infinite alternate;
+}
+
+.message-critical {
+	border-left-color: #f00;
+	text-shadow: 0 0 4px #f00, 0 0 8px #500;
+	color: #f66;
+	animation: shakeHard 0.15s infinite alternate;
+}
+
+.message-warning {
+	border-left-color: #0f0;
+	text-shadow: 0 0 3px #0f0;
+	color: #af0;
+}
+
+@keyframes shakeHard {
+	0% { transform: translate(1px, 0px) skew(0.5deg); }
+	100% { transform: translate(-1px, 0px) skew(-0.5deg); }
+}
+
+/* Gambar tetap stabil (tidak bergerak) */
+.hacker-img {
+	width: 140px;
+	margin: 20px auto;
+	border-radius: 50%;
+	border: 2px solid #0f0;
+	box-shadow: 0 0 15px #0f0, 0 0 30px rgba(0,255,0,0.3);
+	filter: grayscale(20%) contrast(1.2);
+	transition: 0.3s;
+}
+.hacker-img:hover {
+	box-shadow: 0 0 25px #f00, 0 0 45px #f00;
+	border-color: #f00;
+}
+
+/* Marquee teks berjalan dengan efek bergerak */
+.marquee {
+	width: 80%;
+	overflow: hidden;
+	background: rgba(0,0,0,0.5);
+	margin: 20px auto;
+	padding: 6px 0;
+	border-top: 1px solid #0f0;
+	border-bottom: 1px solid #0f0;
+}
+.marquee span {
+	display: inline-block;
+	white-space: nowrap;
+	animation: scroll 10s linear infinite, subtleShake 0.2s infinite alternate;
+	font-size: 0.9rem;
+	letter-spacing: 3px;
+	color: #0f0;
+	text-shadow: 0 0 2px #0f0;
+}
+
+@keyframes scroll {
+	0% { transform: translateX(100%); }
+	100% { transform: translateX(-100%); }
+}
+
+/* Footer dengan efek glitch ringan */
+.footer {
+	position: fixed;
+	bottom: 15px;
+	left: 0;
+	right: 0;
+	text-align: center;
+	font-size: 0.7rem;
+	opacity: 0.7;
+	z-index: 20;
+	letter-spacing: 1px;
+	color: #8f8;
+	text-shadow: 0 0 2px #0f0;
+	animation: subtleShake 0.2s infinite alternate;
+}
+
+/* Bagian "Thanks To" */
+.thanks {
+	margin: 20px auto;
+	font-size: 0.9rem;
+	background: rgba(0,0,0,0.6);
+	padding: 8px 20px;
+	border-radius: 30px;
+	display: inline-block;
+	animation: subtleShake 0.25s infinite alternate;
+}
+.thanks span:first-child {
+	color: #0f0;
+	text-shadow: 0 0 3px #0f0;
+}
+.thanks span:last-child {
+	color: #fff;
+	text-shadow: 0 0 2px #f00;
+}
+
+@media (max-width: 768px) {
+	.tagline { font-size: 0.8rem; white-space: normal; width: auto; animation: none; border-right: none; }
+	.message { font-size: 0.8rem; padding: 6px 12px; }
+	.marquee span { font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<canvas id="matrix-canvas"></canvas>
+<div class="flicker-overlay" id="flickerOverlay"></div>
+<div class="scanlines"></div>
+
+<div class="content">
+<div class="glitch" data-text="HACKED BY RSD">HACKED BY RSD</div>
+<img class="hacker-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTfKFVqSdKrPjsYPlPMI80ua8yXw2LYjNjuVq1g2ij4IudayGme" alt="anonymous">
+
+<div class="tagline">>_ SYSTEM BREACHED // ROOT ACCESS GRANTED</div>
+
+<div class="message message-critical">BELAJARLAH DARI KEGAGALAN!!!</div>
+<div class="message">YOUR WEBSITE HAS BEEN HACKED!!!!</div>
+<div class="message message-warning">NO SYSTEM IS SAFE!!!</div>
+<div class="message message-critical">WE ARE ANONYMOUS</div>
+
+<div class="marquee">
+<span>___________________________________________________________</span>
+</div>
+
+<div class="thanks">
+<span>Thanks To :</span> 
+<span>TUHAN YANG MAHA ESA, KEDUA ORANGTUA, DAN KAWAN-KAWAN</span>
+</div>
+
+<div class="marquee">
+<span>___________________________________________________________</span>
+</div>
+</div>
+
+<div class="footer">
+⚠ CRUEL SYSTEM // HACKED BY RSD // ALL DATA CORRUPTED ⚠
+</div>
+
+<!-- Three.js (sama seperti sebelumnya) -->
+<script type="importmap">
+{
+	"imports": {
+		"three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+	}
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('bg-canvas');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010101);
+scene.fog = new THREE.FogExp2(0x010101, 0.008);
+
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 14);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+
+const particleCount = 5000;
+const geometry = new THREE.BufferGeometry();
+const positions = new Float32Array(particleCount * 3);
+const colors = new Float32Array(particleCount * 3);
+
+for (let i = 0; i < particleCount; i++) {
+	positions[i*3] = (Math.random() - 0.5) * 25;
+	positions[i*3+1] = (Math.random() - 0.5) * 15;
+	positions[i*3+2] = (Math.random() - 0.5) * 20 - 10;
+	
+	const isRed = Math.random() < 0.3;
+	if (isRed) {
+		colors[i*3] = 0.9 + Math.random()*0.3;
+		colors[i*3+1] = 0.1 + Math.random()*0.2;
+		colors[i*3+2] = 0.1 + Math.random()*0.2;
+	} else {
+		colors[i*3] = 0.1 + Math.random()*0.3;
+		colors[i*3+1] = 0.7 + Math.random()*0.3;
+		colors[i*3+2] = 0.1 + Math.random()*0.3;
+	}
+}
+geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+const particleMat = new THREE.PointsMaterial({ size: 0.12, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.7 });
+const particles = new THREE.Points(geometry, particleMat);
+scene.add(particles);
+
+const lineCount = 150;
+const lineMaterial = new THREE.LineBasicMaterial({ color: 0x22ff22 });
+const lines = [];
+for (let i = 0; i < lineCount; i++) {
+	const points = [
+		new THREE.Vector3((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 12, (Math.random() - 0.5) * 15 - 5),
+		new THREE.Vector3((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 12, (Math.random() - 0.5) * 15 - 5)
+	];
+	const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+	const line = new THREE.Line(lineGeo, lineMaterial);
+	scene.add(line);
+	lines.push(line);
+}
+
+let time = 0;
+function animate() {
+	requestAnimationFrame(animate);
+	time += 0.008;
+	
+	particles.rotation.y = time * 0.05;
+	particles.rotation.x = Math.sin(time * 0.1) * 0.1;
+	
+	lines.forEach((line) => {
+		const posAttr = line.geometry.attributes.position.array;
+		for (let i = 0; i < 6; i++) {
+			posAttr[i] += (Math.random() - 0.5) * 0.03;
+			if (Math.abs(posAttr[i]) > 18) posAttr[i] *= -0.9;
+		}
+		line.geometry.attributes.position.needsUpdate = true;
+	});
+	
+	camera.position.x += (Math.sin(time * 0.2) * 0.2 - camera.position.x) * 0.02;
+	camera.position.y += (Math.cos(time * 0.3) * 0.15 - camera.position.y) * 0.02;
+	camera.lookAt(0, 0, 0);
+	
+	renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+	camera.aspect = window.innerWidth / window.innerHeight;
+	camera.updateProjectionMatrix();
+	renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+<!-- Matrix Rain -->
+<script>
+const matrixCanvas = document.getElementById('matrix-canvas');
+const ctx = matrixCanvas.getContext('2d');
+let width, height;
+let columns = [];
+let fontSize = 20;
+let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+{}:<>?~アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+
+function resizeMatrix() {
+	width = window.innerWidth;
+	height = window.innerHeight;
+	matrixCanvas.width = width;
+	matrixCanvas.height = height;
+	const colCount = Math.floor(width / fontSize);
+	columns = [];
+	for (let i = 0; i < colCount; i++) {
+		columns[i] = 1;
+	}
+}
+
+function drawMatrix() {
+	ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+	ctx.fillRect(0, 0, width, height);
+	ctx.fillStyle = '#0f0';
+	ctx.font = `${fontSize}px monospace`;
+	for (let i = 0; i < columns.length; i++) {
+		const char = chars[Math.floor(Math.random() * chars.length)];
+		const x = i * fontSize;
+		const y = columns[i] * fontSize;
+		ctx.fillText(char, x, y);
+		if (y > height && Math.random() > 0.975) {
+			columns[i] = 0;
+		}
+		columns[i]++;
+	}
+}
+
+window.addEventListener('resize', resizeMatrix);
+resizeMatrix();
+setInterval(drawMatrix, 45);
+</script>
+
+<!-- Flicker -->
+<script>
+const flickerOverlay = document.getElementById('flickerOverlay');
+function randomFlicker() {
+	const intensity = Math.random() * 0.85;
+	flickerOverlay.style.opacity = intensity;
+	setTimeout(() => {
+		if (Math.random() > 0.3) flickerOverlay.style.opacity = 0;
+	}, Math.random() * 150 + 20);
+		setTimeout(randomFlicker, Math.random() * 1200 + 200);
+}
+setTimeout(randomFlicker, 500);
+
+let initialFlickerCount = 0;
+function initialPowerOutage() {
+	if (initialFlickerCount < 5) {
+		flickerOverlay.style.opacity = 0.9;
+		setTimeout(() => {
+			flickerOverlay.style.opacity = 0;
+			setTimeout(() => {
+				initialFlickerCount++;
+				initialPowerOutage();
+			}, Math.random() * 80 + 40);
+		}, Math.random() * 60 + 30);
+	}
+}
+initialPowerOutage();
+</script>
+
+<!-- Alert -->
+<script>
+setTimeout(() => {
+	alert("⚠ CRUEL SYSTEM ALERT ⚠\n\nYOUR SECURITY HAS BEEN VIOLATED.\nHACKED BY RSD");
+}, 1800);
+</script>
+</body>
+</html>
